@@ -1,0 +1,76 @@
+/* Tela de login do admin — card centralizado */
+.login {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 24px 160px;
+}
+
+/* Card cinza claro com bordas assimétricas (padrão visual do site) */
+.login__card {
+  background: var(--base-card);
+  padding: 40px;
+  border-radius: 6px 36px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login__card h1 {
+  font-size: 24px;
+  color: var(--base-subtitle);
+}
+
+.login__card > p {
+  font-size: 14px;
+  color: var(--base-text);
+  margin-top: -8px;
+  margin-bottom: 8px;
+}
+
+/* Cada label envolve um input com sua descrição */
+.login__card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--base-subtitle);
+}
+
+.login__card input {
+  background: var(--base-input);
+  border: 1px solid var(--base-button);
+  border-radius: 4px;
+  padding: 12px;
+  color: var(--base-text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.login__card input:focus {
+  border-color: var(--yellow-dark);
+}
+
+/* Mensagem de erro de credenciais inválidas */
+.login__error {
+  color: #C03737;
+  font-size: 14px;
+}
+
+/* Botão amarelo de "Entrar" */
+.login__card button {
+  background: var(--yellow);
+  color: var(--base-white);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+  transition: background 0.15s;
+}
+
+.login__card button:hover:not(:disabled) { background: var(--yellow-dark); }
+.login__card button:disabled { opacity: 0.6; cursor: not-allowed; }

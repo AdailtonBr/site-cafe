@@ -1,0 +1,78 @@
+/* Container raiz da Home */
+.home {
+  width: 100%;
+}
+
+/* ==========================================
+   Hero — SVG do Figma ocupa 100% da largura
+   ========================================== */
+.hero {
+  width: 100%;
+  display: block;
+}
+
+/* O SVG escala proporcionalmente à largura da tela */
+.hero__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================
+   Catálogo de cafés
+   ========================================== */
+.catalog {
+  padding: 32px 160px 160px;
+}
+
+.catalog h2 {
+  font-size: 32px;
+  color: var(--base-subtitle);
+  margin-bottom: 54px;
+  /* Empurra o título pra direita para alinhar com a borda esquerda do primeiro card.
+     O card tem 256px e fica centralizado em uma coluna de 1fr; quando o grid é mais
+     largo que 4*256 + 3*32 = 1120px, sobra espaço dividido igualmente entre as 4
+     colunas; metade desse extra em cada lado da coluna é o offset que o card sofre. */
+  padding-left: max(0px, calc((100% - 1120px) / 8));
+}
+
+.catalog__status {
+  font-size: 16px;
+  color: var(--base-label);
+}
+
+.catalog__status--error {
+  color: #C03737;
+}
+
+/* 4 cards por linha em telas grandes — cards centralizados dentro de suas colunas.
+   O alinhamento com o título "Nossos cafés" é feito via padding-left dinâmico no h2 */
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 32px;
+  justify-items: center;
+}
+
+/* ==========================================
+   Responsivo
+   ========================================== */
+@media (max-width: 1200px) {
+  .catalog { padding: 32px 80px 80px; }
+  .catalog__grid { grid-template-columns: repeat(3, 1fr); }
+  /* 3 cards × 256 + 2 × 32 gap = 832px */
+  .catalog h2 { padding-left: max(0px, calc((100% - 832px) / 6)); }
+}
+
+@media (max-width: 900px) {
+  .catalog { padding: 32px 24px 64px; }
+  .catalog__grid { grid-template-columns: repeat(2, 1fr); }
+  /* 2 cards × 256 + 1 × 32 = 544px */
+  .catalog h2 { padding-left: max(0px, calc((100% - 544px) / 4)); }
+}
+
+@media (max-width: 600px) {
+  .catalog__grid { grid-template-columns: 1fr; }
+  /* 1 card de 256px */
+  .catalog h2 { padding-left: max(0px, calc((100% - 256px) / 2)); }
+}

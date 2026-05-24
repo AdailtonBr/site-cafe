@@ -1,0 +1,303 @@
+/* ==========================================
+   Checkout — layout em duas colunas
+   ========================================== */
+
+/* Esquerda: formulário (1fr) | Direita: resumo (largura fixa de 28rem) */
+.checkout {
+  display: grid;
+  grid-template-columns: 1fr 28rem;
+  gap: 32px;
+  padding: 40px 160px 160px;
+}
+
+.checkout__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.checkout__title {
+  font-size: 18px;
+  color: var(--base-subtitle);
+  margin-bottom: 8px;
+}
+
+/* Card cinza claro que envolve cada bloco (Endereço, Pagamento) */
+.card {
+  background: var(--base-card);
+  padding: 40px;
+  border-radius: 6px;
+}
+
+/* Cabeçalho do card: ícone + texto */
+.card__header {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.card__icon-img {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.card__header h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--base-subtitle);
+}
+
+.card__header p {
+  font-size: 14px;
+  color: var(--base-text);
+  margin-top: 2px;
+}
+
+/* Grid do endereço — replica a proporção do Figma */
+.address {
+  display: grid;
+  grid-template-columns: 200px 1fr 60px;
+  gap: 16px 12px;
+}
+
+/* Estilo base dos inputs */
+.input {
+  background: var(--base-input);
+  border: 1px solid var(--base-button);
+  border-radius: 4px;
+  padding: 12px;
+  color: var(--base-text);
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+
+.input:focus {
+  border-color: var(--yellow-dark);
+}
+
+.input::placeholder {
+  color: var(--base-label);
+}
+
+/* Aplicado quando o campo está obrigatório e vazio na hora de confirmar */
+.input--error {
+  border-color: #C03737;
+}
+
+/* Posicionamento de cada campo no grid */
+.input--cep { grid-column: 1 / 2; }
+.input--rua { grid-column: 1 / -1; }
+.input--numero { grid-column: 1 / 2; }
+
+/* Wrapper especial do Complemento — tem o label "Opcional" embutido */
+.input--complemento-wrap {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  position: relative;
+}
+.input--complemento-wrap input {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 12px;
+  color: var(--base-text);
+}
+.input--complemento-wrap input::placeholder {
+  color: var(--base-label);
+}
+.input--complemento-wrap span {
+  background: transparent;
+  color: var(--base-label);
+  font-style: italic;
+  font-size: 12px;
+  padding-right: 12px;
+}
+
+.input--bairro { grid-column: 1 / 2; }
+.input--cidade { grid-column: 2 / 3; }
+.input--uf { grid-column: 3 / 4; text-align: center; }
+
+/* ==========================================
+   Bloco de pagamento (3 botões lado a lado)
+   ========================================== */
+.payment {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* Quando erro, todos os botões não-selecionados ficam com borda vermelha */
+.payment--error .payment__btn:not(.payment__btn--active) {
+  border-color: #C03737;
+}
+
+.payment__btn {
+  background: var(--base-button);
+  border: 1px solid transparent;
+  padding: 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--base-text);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  transition: background 0.15s, border-color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.payment__btn img {
+  width: 16px;
+  height: 16px;
+}
+
+.payment__btn:hover {
+  background: var(--base-hover);
+}
+
+/* Estilo do botão selecionado (fundo lilás claro + borda roxa) */
+.payment__btn--active {
+  background: var(--purple-light);
+  border-color: var(--purple);
+}
+
+/* ==========================================
+   Resumo do pedido (coluna direita)
+   ========================================== */
+.summary {
+  background: var(--base-card);
+  border-radius: 6px 36px 6px 36px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.summary__empty {
+  color: var(--base-label);
+  font-size: 14px;
+}
+
+/* Cada linha de café no resumo */
+.summary__item {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--base-button);
+}
+
+.summary__item img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.summary__item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary__item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 16px;
+  color: var(--base-subtitle);
+}
+
+.summary__item-row strong {
+  font-weight: 700;
+  color: var(--base-text);
+}
+
+.summary__item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Botão REMOVER — ícone de lixeira fica roxo via SVG currentColor */
+.summary__remove {
+  background: var(--base-button);
+  color: var(--base-text);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  padding: 0 8px;
+  border-radius: 6px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s;
+}
+
+.summary__remove svg {
+  color: var(--purple);
+}
+
+.summary__remove:hover {
+  background: var(--base-hover);
+}
+
+.summary__remove:hover svg {
+  color: var(--purple-dark);
+}
+
+/* Bloco de totais (subtotal, entrega, total) */
+.summary__totals {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--base-text);
+}
+
+.summary__totals > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Linha do TOTAL — destaque em fonte maior */
+.summary__totals-final {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--base-subtitle);
+}
+
+/* Botão amarelo "Confirmar Pedido" */
+.summary__confirm {
+  background: var(--yellow);
+  color: var(--base-white);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  padding: 12px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.summary__confirm:hover {
+  background: var(--yellow-dark);
+}
+
+/* Responsivo: empilha as colunas em telas médias e mobile */
+@media (max-width: 1100px) {
+  .checkout { padding: 40px 80px 80px; grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .checkout { padding: 24px 24px 64px; }
+  .card { padding: 24px; }
+  .summary { padding: 24px; }
+  .address { grid-template-columns: 1fr 1fr 60px; }
+  .input--cep, .input--numero, .input--bairro { grid-column: 1 / -1; }
+}

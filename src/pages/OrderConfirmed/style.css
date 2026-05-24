@@ -1,0 +1,96 @@
+/* Página de pedido confirmado — texto à esquerda, ilustração à direita */
+.confirmed {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  padding: 80px 160px 160px;
+}
+
+/* Título em amarelo escuro */
+.confirmed__text header h1 {
+  font-size: 32px;
+  color: var(--yellow-dark);
+}
+
+.confirmed__text header p {
+  margin-top: 4px;
+  font-size: 20px;
+  color: var(--base-subtitle);
+}
+
+/* Card com borda em gradiente amarelo→roxo (técnica de duplo background) */
+.confirmed__card {
+  margin-top: 40px;
+  padding: 40px;
+  border-radius: 6px 36px;
+  background:
+    linear-gradient(var(--base-background), var(--base-background)) padding-box,
+    linear-gradient(102deg, var(--yellow) 0%, var(--purple) 100%) border-box;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Cada linha: bolinha colorida + texto */
+.confirmed__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.confirmed__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--base-white);
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Variantes de cor por tipo de informação */
+.confirmed__icon--purple { background: var(--purple); }
+.confirmed__icon--yellow { background: var(--yellow); }
+.confirmed__icon--orange { background: var(--yellow-dark); }
+
+.confirmed__row p {
+  font-size: 16px;
+  color: var(--base-text);
+  line-height: 1.4;
+}
+
+/* Link "voltar à loja" */
+.confirmed__back {
+  margin-top: 32px;
+  display: inline-block;
+  color: var(--purple);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.confirmed__back:hover { color: var(--purple-dark); }
+
+.confirmed__image {
+  display: flex;
+  justify-content: center;
+}
+
+.confirmed__image img {
+  max-width: 100%;
+}
+
+/* Em mobile, empilha texto e ilustração */
+@media (max-width: 900px) {
+  .confirmed {
+    grid-template-columns: 1fr;
+    padding: 40px 24px 80px;
+    gap: 40px;
+  }
+  .confirmed__text header h1 { font-size: 24px; }
+}

@@ -1,0 +1,62 @@
+/* Overlay escuro que cobre toda a tela */
+.modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+  animation: modal-fade 0.15s ease-out;
+}
+
+/* Card central do modal */
+.modal__card {
+  background: var(--base-card);
+  border-radius: 6px 36px 6px 36px;
+  padding: 32px;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: modal-pop 0.2s ease-out;
+}
+
+.modal__title {
+  font-size: 20px;
+  color: var(--base-subtitle);
+}
+
+.modal__message {
+  font-size: 14px;
+  color: var(--base-text);
+  line-height: 1.5;
+}
+
+.modal__btn {
+  align-self: flex-end;
+  background: var(--yellow);
+  color: var(--base-white);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  padding: 10px 24px;
+  border-radius: 6px;
+  margin-top: 8px;
+  transition: background 0.15s;
+}
+
+.modal__btn:hover { background: var(--yellow-dark); }
+
+/* Animações de entrada */
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-pop {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

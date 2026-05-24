@@ -1,0 +1,95 @@
+/* Barra de navegação fixa no topo (104px de altura, largura 100%) */
+.navegacao {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 160px;
+  background-color: var(--base-background);
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  height: 104px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+/* Container dos botões à direita (localização, carrinho, admin) */
+.actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+/* "Pílula" roxa clara mostrando a cidade */
+.location {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: var(--purple-light);
+  padding: 8px;
+  gap: 4px;
+  border-radius: 6px;
+  height: 38px;
+}
+
+.location p {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--purple-dark);
+}
+
+.loc {
+  width: 22px;
+  height: 22px;
+}
+
+/* Quadrados amarelos clicáveis (carrinho e admin) */
+.cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background-color: var(--yellow-light);
+  text-decoration: none;
+}
+
+.square {
+  width: 22px;
+  height: 22px;
+}
+
+/* Badge circular com contagem de itens — só aparece quando há itens */
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--yellow-dark);
+  color: var(--base-white);
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Em telas pequenas, reduz padding lateral */
+@media (max-width: 768px) {
+  .navegacao {
+    padding: 16px 24px;
+  }
+}

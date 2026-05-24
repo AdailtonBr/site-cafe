@@ -1,0 +1,4 @@
+/* Compensa a altura do Nav fixo (104px) para o conteúdo não ficar escondido */
+.app-main {
+  padding-top: 104px;
+}

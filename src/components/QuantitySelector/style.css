@@ -1,0 +1,36 @@
+/* Container do seletor de quantidade (botão − / número / botão +) */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  background: var(--base-button);
+  border-radius: 6px;
+  padding: 8px;
+  gap: 8px;
+  height: 38px;
+}
+
+/* Botões − e + (roxos sobre fundo cinza) */
+.qty button {
+  background: transparent;
+  color: var(--purple);
+  font-size: 16px;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s;
+}
+
+.qty button:hover {
+  color: var(--purple-dark);
+}
+
+/* Número central */
+.qty span {
+  font-size: 16px;
+  color: var(--base-title);
+  min-width: 16px;
+  text-align: center;
+}

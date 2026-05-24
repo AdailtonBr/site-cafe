@@ -1,0 +1,72 @@
+/* Estilos globais e design tokens — paleta de cores, tipografia, reset */
+
+:root {
+  /* Paleta de cores extraída do Figma */
+  --yellow-dark: #C47F17;
+  --yellow: #DBAC2C;
+  --yellow-light: #F1E9C9;
+
+  --purple-dark: #4B2995;
+  --purple: #8047F8;
+  --purple-light: #EBE5F9;
+
+  /* Tons neutros para textos, cards e fundo */
+  --base-title: #272221;
+  --base-subtitle: #403937;
+  --base-text: #574F4D;
+  --base-label: #8D8686;
+  --base-hover: #D7D5D5;
+  --base-button: #E6E5E5;
+  --base-input: #EDEDED;
+  --base-card: #F3F2F2;
+  --base-background: #FAFAFA;
+  --base-white: #FFFFFF;
+
+  /* Fonte e cor padrão do app */
+  font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+  color: var(--base-text);
+  background: var(--base-background);
+}
+
+/* Reset global mínimo: box-sizing herdado e remoção de margens/paddings */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--base-background);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Títulos usam a fonte Baloo 2 (display) e tom mais escuro */
+h1, h2, h3, h4 {
+  font-family: 'Baloo 2', 'Roboto', sans-serif;
+  color: var(--base-title);
+  font-weight: 800;
+}
+
+/* Botões: herdam fonte, cursor pointer, sem borda padrão */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Imagens responsivas por padrão (não estouram o container) */
+img {
+  max-width: 100%;
+  display: block;
+}
